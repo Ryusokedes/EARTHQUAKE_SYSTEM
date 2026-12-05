@@ -39,7 +39,7 @@ button { font-family: inherit; }
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
 }
 
-/* theme button (top right) */
+/* theme button*/
 .round {
   width: 70px;
   height: 70px;
@@ -53,7 +53,7 @@ button { font-family: inherit; }
 
 #themeBtn { position: fixed; top: 1rem; right: 1rem; }
 
-/* menu: fixed sidebar */
+/* menu */
 .menu {
   position: fixed;
   top: 0;
@@ -69,7 +69,7 @@ button { font-family: inherit; }
   z-index: 10;
 }
 
-/* logo: black in light mode, white in dark mode */
+/* logo */
 .logo {
   width: 48px;
   height: auto;
@@ -109,18 +109,18 @@ button { font-family: inherit; }
   to { opacity: 1; transform: none; }
 }
 
-/* building page: centered background image at 50% opacity */
+/* building page */
 #building::before {
   content: "";
   position: absolute;
-  inset: 20rem;                              /* bigger number = smaller image */
+  inset: 20rem;                             
   background: url("USJR_loro.png") center / contain no-repeat;
   opacity: 0.5;
-  z-index: -1;                              /* behind the text */
+  z-index: -1;                             
   pointer-events: none;
 }
 
-/* graphs page: 2 fixed boxes inside */
+/* graphs page */
 #info.show {
   display: flex;
   flex-direction: column;
@@ -142,7 +142,7 @@ button { font-family: inherit; }
   font-weight: bold;
 }
 
-/* info panel (right side) */
+/* info panel  */
 .info {
   position: fixed;
   top: 6rem;
@@ -155,7 +155,7 @@ button { font-family: inherit; }
   z-index: 5;
 }
 
-/* loader (covers only the page area) */
+/* loader */
 #loader {
   position: fixed;
   top: 0;
@@ -188,7 +188,7 @@ button { font-family: inherit; }
   30% { transform: translateY(-18px); background: #e63946; }
 }
 
-/* blur all letters while loading */
+/* blur all letters  */
 .menu a,
 .page,
 .info {
