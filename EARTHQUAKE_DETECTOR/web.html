@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glass</title>
+  <link rel="stylesheet" href="building.css">
+</head>
+<body>
+  <nav class="menu glass">
+    <svg class="logo" viewBox="0 0 247 245" aria-label="Logo">
+      <path fill-rule="evenodd" d="
+        M16 0H102Q118 0 118 16V102Q118 118 102 118H16Q0 118 0 102V16Q0 0 16 0Z
+        M22 23L28 23L38 90L97 14L104 14L40 108L33 108Z
+
+        M129 0H247V68C247 98 225 118 200 118H129Z
+        M150 20L195 62L192 66Z
+        M150 20L222 80L218 86Z
+        M150 20L226 82L231 88Z
+
+        M0 127H100Q118 127 118 145V245H0Z
+        M40 230L92 188L98 191Z
+
+        M145 127H231Q247 127 247 143V229Q247 245 231 245H145Q129 245 129 229V143Q129 127 145 127Z
+        M149 149L155 149L164 218L222 141L228 141L166 233L160 233Z"/>
+    </svg>
+    <a href="#" data-page="home" class="active">Home</a>
+    <a href="#" data-page="alerts">Alerts</a>
+    <a href="#" data-page="building">Building</a>
+    <a href="#" data-page="floors">Floors</a>
+    <a href="#" data-page="info">Graphs</a>
+  </nav>
+
+  <button id="themeBtn" class="round glass">🌙</button>
+
+  <section id="home" class="page glass show"><h1>Home</h1><p>Welcome.</p></section>
+  <section id="alerts" class="page glass"><h1>Alerts</h1><p>No alerts.</p></section>
+  <section id="building" class="page glass"><h1>Building</h1><p>Building info here.</p></section>
+  <section id="floors" class="page glass"><h1>Floors</h1><p>Floor list here.</p></section>
+
+  <section id="info" class="page glass">
+    <h1>Graphs</h1>
+    <div class="boxes">
+      <div class="gbox glass">Time Stamp</div>
+      <div class="gbox glass">Motion Graph</div>
+    </div>
+  </section>
+
+  <aside class="info glass">
+    <p>INFO HERE</p>
+  </aside>
+
+  <div id="loader" class="hide">
+    <div class="dots"><span></span><span></span><span></span></div>
+  </div>
+
+  <script src="file.js"></script>
+</body>
+</html>

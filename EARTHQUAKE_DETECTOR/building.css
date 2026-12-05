@@ -1,0 +1,202 @@
+:root {
+  --left: #6B6570;
+  --right:  #6B6570;
+  --text: #3b2a25;
+  --glass: rgba(255, 255, 255, 0.15);
+  --border: rgba(255, 255, 255, 0.3);
+  --hover: rgba(255, 255, 255, 0.3);
+  --logo: #000; 
+}
+
+:root.dark {
+  --left: #494850;
+  --right: #494850;
+  --text: #f3e9d8;
+  --glass: rgba(0, 0, 0, 0.25);
+  --border: rgba(255, 255, 255, 0.15);
+  --hover: rgba(255, 255, 255, 0.12);
+  --logo: #fff;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Courier New", Courier, monospace;
+  color: var(--text);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0) 50%),
+    linear-gradient(to right, var(--left), var(--right));
+}
+button { font-family: inherit; }
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* theme button (top right) */
+.round {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  font-size: 2.5rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.round:hover { transform: scale(1.08); }
+
+#themeBtn { position: fixed; top: 1rem; right: 1rem; }
+
+/* menu: fixed sidebar */
+.menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 100vh;
+  box-sizing: border-box;
+  padding: 1.5rem 1rem;
+  border-radius: 0 20px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+/* logo: black in light mode, white in dark mode */
+.logo {
+  width: 48px;
+  height: auto;
+  margin: 0 0 1.5rem 1rem;
+  fill: var(--logo);
+}
+
+.menu a {
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.menu a:hover,
+.menu a.active { background: var(--hover); }
+
+/* pages: big box between the sidebar and the info panel */
+.page {
+  display: none;
+  position: fixed;
+  top: 1rem;
+  left: 240px;
+  right: 300px;
+  bottom: 0;
+  box-sizing: border-box;
+  padding: 2rem 2.5rem;
+  border-radius: 20px 20px 0 0;
+  animation: fade 0.3s;
+  overflow: auto;
+}
+.page.show { display: block; }
+@keyframes fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* building page: centered background image at 50% opacity */
+#building::before {
+  content: "";
+  position: absolute;
+  inset: 20rem;                              /* bigger number = smaller image */
+  background: url("USJR_loro.png") center / contain no-repeat;
+  opacity: 0.5;
+  z-index: -1;                              /* behind the text */
+  pointer-events: none;
+}
+
+/* graphs page: 2 fixed boxes inside */
+#info.show {
+  display: flex;
+  flex-direction: column;
+}
+#info h1 { margin: 0 0 1rem; }
+
+.boxes {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  min-height: 0;
+}
+.gbox {
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* info panel (right side) */
+.info {
+  position: fixed;
+  top: 6rem;
+  right: 0;
+  bottom: 4rem;
+  width: 280px;
+  box-sizing: border-box;
+  padding: 1.5rem;
+  border-radius: 16px 0 0 16px;
+  z-index: 5;
+}
+
+/* loader (covers only the page area) */
+#loader {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 220px;
+  right: 280px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  transition: opacity 0.5s;
+}
+#loader.hide { opacity: 0; pointer-events: none; }
+
+.dots { display: flex; gap: 12px; }
+
+.dots span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text);
+  animation: jump 0.8s infinite;
+}
+.dots span:nth-child(2) { animation-delay: 0.15s; }
+.dots span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes jump {
+  0%, 60%, 100% { transform: translateY(0); background: var(--text); }
+  30% { transform: translateY(-18px); background: #e63946; }
+}
+
+/* blur all letters while loading */
+.menu a,
+.page,
+.info {
+  transition: color 0.3s, text-shadow 0.3s, background 0.2s;
+}
+body.loading .menu a,
+body.loading .page,
+body.loading .info {
+  color: transparent;
+  text-shadow: 0 0 8px var(--text);
+}
